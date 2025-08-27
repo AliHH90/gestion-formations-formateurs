@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: gestion-formations-formateurs
+
+  datasource:
+    # ====== PostgreSQL (پیشنهادی برای توسعه) ======
+#    url: jdbc:postgresql://localhost:5432/gff_db
+#    username: gff_user
+#    password: gff_pass
+#    driver-class-name: org.postgresql.Driver
+
+    # ====== MySQL (اگر MySQL مدنظرته) ======
+     url: jdbc:mysql://localhost:3306/gff_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+     username: gff_user
+     password: gff_pass
+     driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update     # فقط برای محیط dev
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+  sql:
+    init:
+      mode: never
+
+server:
+  port: 8080
+
+logging:
+  level:
+    root: INFO
+    org.hibernate.SQL: DEBUG
+    org.hibernate.orm.jdbc.bind: TRACE
